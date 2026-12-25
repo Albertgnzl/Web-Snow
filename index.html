@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ventisca, tienda de snowboard</title>
+<meta name="claude:search" content="Tienda de snowboard de demostración en 3D. Al hacer scroll las fotos de riders y pistas avanzan en profundidad y aparecen tablas, botas, cascos, ropa y accesorios que se pueden añadir a una cesta.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--ink:#0d2140;--card:#ffffffe0;--accent:#ff4d2e;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef5ff;--card:#0d2140e0;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#eef5ff;--card:#0d2140e0;color-scheme:dark}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:#9fd0f5;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.bg{position:fixed;inset:0;overflow:hidden;perspective:900px;background:#0d2140}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}
+.bg img:first-child{opacity:1}
+canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 5vw 12px;background:var(--card)}
+header b{font:800 28px 'Big Shoulders Display',Impact,sans-serif}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;align-items:center;padding:80px 5vw 24px}
+.panel{background:var(--card);padding:20px;border-radius:4px 28px 4px 28px;width:min(420px,100%)}
+h1,h2{font:800 clamp(44px,7vw,84px)/.95 'Big Shoulders Display',Impact,sans-serif;margin-bottom:12px}
+ul{list-style:none;margin-top:12px}
+li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #8886}
+li span{flex:1}
+li small,li b{display:block}li small{font-size:13px;line-height:1.35;opacity:.8}li strong{font-weight:600}li b{margin-top:2px}
+button,a.btn{font:600 15px Figtree,sans-serif;background:var(--accent);color:#1b0602;border:0;border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+a.btn{margin-top:16px}
+@media(max-width:700px){section{align-items:flex-end}}
+section:has(ul){flex-direction:column;justify-content:flex-end;align-items:stretch;gap:16px}
+.panel:has(ul){width:100%;max-width:1100px;margin:auto auto 0;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.panel{color:#fff;background:#0b1b33d9;border-radius:16px;padding:28px}
+.panel:has(ul)>h2,.panel:has(ul)>p{text-shadow:0 2px 16px #000b}
+.panel>p{color:#fff}
+.panel ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.panel li{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:20px;border:1px solid #ffffff26;border-top:3px solid var(--accent);border-radius:14px;background:#0b1b33eb;box-shadow:0 24px 40px -20px #000c}
+li em{font-style:normal;font-size:13px;color:#ff9b85}
+li h3{font:800 28px/1 'Big Shoulders Display',Impact,sans-serif}
+li p{font-size:14px;color:#b7c8e0}
+li dl>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff1f;font-size:13px}
+li dt{color:#91a8c9}
+li label{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+li select{font:inherit;color:#fff;background:#172c4d;border:1px solid #ffffff40;border-radius:8px;padding:5px 10px}
+li footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+li footer b{display:block;font:800 28px 'Big Shoulders Display',Impact,sans-serif}
+li footer small{color:#91a8c9;font-size:11px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:800px){.panel ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.panel li{flex:0 0 82%;scroll-snap-align:start;padding:16px;gap:7px}}
+header{gap:12px;flex-wrap:wrap}
+nav{display:flex;gap:22px;overflow-x:auto}nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+section[id]{scroll-margin-top:0}
+dialog{margin:0 0 0 auto;width:min(400px,100%);height:100%;max-height:100%;border:0;padding:calc(env(safe-area-inset-top,0px) + 24px) 24px calc(env(safe-area-inset-bottom,0px) + 24px);background:#0b1b33;color:#fff}
+dialog::backdrop{background:#0009}
+dialog h2{font:800 40px 'Big Shoulders Display',Impact,sans-serif;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff24}.row span{flex:1}.row small{display:block;color:#a9bdd9}
+.row button{background:none;color:#fff;padding:6px 10px}
+.total{display:flex;justify-content:space-between;font-size:20px;margin:18px 0 6px}.demo{font-size:13px;color:#a9bdd9;margin-bottom:16px}
+@media(max-width:700px){nav{order:3;width:100%;gap:18px}section{padding-top:110px}}
+[hidden]{display:none!important}
+dialog label{display:block;font-size:13px;margin-top:10px}
+dialog input{display:block;width:100%;margin-top:4px;padding:10px;border-radius:8px;border:1px solid #ffffff40;background:#172c4d;color:#fff;font:inherit;font-size:16px}
+#go,#next,#payb{width:100%;margin:14px 0;padding:12px}#close{background:none;color:#fff;border:1px solid #ffffff80}
+</style>
+</head>
+<body>
+<header><b>Ventisca</b><nav><a href="#tablas">Tablas</a><a href="#botas">Botas</a><a href="#cascos">Cascos</a><a href="#ropa">Ropa</a><a href="#accesorios">Accesorios</a></nav><button id="open">Cesta (<span id="n">0</span>)</button></header>
+<dialog id="cart" aria-label="Tu cesta"><h2>Tu cesta</h2><div id="items"></div><p class="total">Total <b><span id="t">0,00</span> €</b></p>
+<button id="go">Tramitar pedido</button>
+<div id="ship" hidden><p>Paso 2 de 3: datos de envío</p>
+<label>Nombre y apellidos<input autocomplete="name" required></label>
+<label>Correo<input type="email" autocomplete="email" required></label>
+<label>Dirección<input autocomplete="street-address" required></label>
+<label>Código postal<input autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" required></label>
+<label>Ciudad<input autocomplete="address-level2" required></label>
+<button id="next">Continuar al pago</button></div>
+<div id="pay" hidden><p>Paso 3 de 3: pago</p><p>El pago se hará en la página segura de la pasarela, con tarjeta o Bizum según se configure.</p><button id="payb">Pagar ahora</button><p id="msg" role="status"></p></div>
+<p class="demo">Maqueta: no se cobra nada ni se envían tus datos.</p><button id="close">Seguir comprando</button></dialog>
+<div class="bg"><img src="portada.jpg" style="object-position:50% 45%" alt="Rider saltando en nieve polvo"><img src="tablas.jpg" style="object-position:55% 70%" alt="Rider caminando con su tabla"><img src="botas.jpg" style="object-position:50% 55%" alt="Salto con botas naranjas"><img src="cascos.jpg" style="object-position:55% 45%" alt="Salto con casco y gafas"><img src="ropa.jpg" style="object-position:58% 68%" alt="Rider con chaqueta amarilla"><img src="accesorios.jpg" style="object-position:45% 70%" alt="Rider con mochila y tabla"><img src="final.jpg" style="object-position:42% 45%" alt="Rider en lo alto de la pista"></div>
+<canvas aria-hidden="true"></canvas>
+<main>
+<section><div class="panel"><h1>Baja la montaña</h1><p>Todo tu equipo de snow, pista abajo. Haz scroll para descubrirlo.</p><a class="btn" href="#tablas">Ver tablas</a></div></section>
+<section id="tablas"><div class="panel"><h2>Tablas</h2><p>Para pista, park y nieve polvo.</p><ul data-p="Ventisca Alpine 156~All-mountain, perfil camber híbrido~429,95;Ventisca Park Twin 152~Freestyle, simétrica y flexible~369,95;Ventisca Powder 161~Freeride, punta ancha para nieve polvo~489,95"></ul></div></section>
+<section id="botas"><div class="panel"><h2>Botas</h2><p>Sujeción firme y pies calientes.</p><ul data-p="Bota Summit Dual Dial~Doble ajuste micrométrico, flex 7/10~249,95;Bota Trail Lace~Cordón clásico, flex 5/10~179,95;Fijación Apex~Base de aluminio y correas acolchadas~219,95"></ul></div></section>
+<section id="cascos"><div class="panel"><h2>Cascos y gafas</h2><p>Protege la cabeza y ve el relieve.</p><ul data-p="Casco Ridge~Ventilación regulable y forro térmico~119,95;Máscara Horizon~Lente magnética antivaho, UV400~149,95;Lente Storm~Recambio para baja visibilidad~49,95"></ul></div></section>
+<section id="ropa"><div class="panel"><h2>Ropa</h2><p>Capas que aguantan hasta el último telesilla.</p><ul data-p="Chaqueta Glacier 3L~Membrana 20K, costuras selladas~289,95;Pantalón Cargo 15K~Impermeable, con ventilación lateral~189,95;Manoplas Thermo~Aislamiento térmico y muñequera~69,95"></ul></div></section>
+<section id="accesorios"><div class="panel"><h2>Accesorios</h2><p>Lo que llevas a la espalda y lo que cuida tu tabla.</p><ul data-p="Mochila Backcountry 24 L~Portatablas y bolsillo para máscara~109,95;Kit de encerado~Cera universal, rasqueta y cepillo~34,95;Funda Travel 165~Acolchada, con correa de hombro~79,95"></ul></div></section>
+<section><div class="panel"><h2>Nos vemos arriba</h2><p>Has llegado al final de la pista.</p><a class="btn" href="#tablas">Volver a las tablas</a></div></section>
+</main>
+<script>
+let n=0,t=0;
+const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cart=[],$=i=>document.getElementById(i);
+function draw(){$('n').textContent=cart.length;$('t').textContent=eur(cart.reduce((s,c)=>s+c.v,0));
+$('items').textContent=cart.length?'':'Tu cesta está vacía.';
+cart.forEach((c,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span>${c.name}<small>Talla: ${c.size}</small></span><b>${eur(c.v)} €</b><button aria-label="Quitar ${c.name}">✕</button>`;d.lastChild.onclick=()=>{cart.splice(i,1);draw();step(1)};$('items').append(d)})}
+const PAY_URL='';
+function step(s){$('items').hidden=s>1;$('go').hidden=s>1||!cart.length;$('ship').hidden=s!==2;$('pay').hidden=s!==3;$('msg').textContent=''}
+$('go').onclick=()=>step(2);
+$('next').onclick=()=>{if([...$('ship').querySelectorAll('input')].every(i=>i.reportValidity()))step(3)};
+$('payb').onclick=()=>{if(PAY_URL)window.open(PAY_URL,'_blank','noopener');else $('msg').textContent='Aquí se abrirá la pasarela de pago cuando la conectes.'};
+$('open').onclick=()=>{step(1);$('cart').showModal()};$('close').onclick=()=>$('cart').close();draw();
+const X=['All-mountain|Flex:6/10,Perfil:Híbrido,Nivel:Intermedio|152,156,159;Freestyle|Flex:4/10,Forma:Twin,Nivel:Todos|148,152,155;Freeride|Flex:7/10,Forma:Direccional,Nivel:Avanzado|158,161,164', 'Botas|Flex:7/10,Cierre:Doble dial,Forro:Termomoldeable|40,41,42,43,44;Botas|Flex:5/10,Cierre:Cordón,Forro:Acolchado|40,41,42,43,44;Fijaciones|Flex:6/10,Base:Aluminio,Correas:Acolchadas|M,L', 'Casco|Ajuste:Rueda,Aire:Regulable,Forro:Desmontable|S,M,L;Máscara|Lente:Magnética,Filtro:UV400,Antivaho:Sí|Única;Recambio|Uso:Poca luz,Montaje:Magnético,Antivaho:Sí|Única', 'Chaqueta|Membrana:20K,Capas:3,Costuras:Selladas|S,M,L,XL;Pantalón|Membrana:15K,Aire:Lateral,Corte:Holgado|S,M,L,XL;Manoplas|Forro:Térmico,Puño:Largo,Muñequera:Sí|S,M,L', 'Mochila|Volumen:24 L,Tabla:Portatablas,Bolsillo:Máscara|Única;Mantenimiento|Cera:Universal,Rasqueta:Sí,Cepillo:Sí|Único;Transporte|Largo:165 cm,Interior:Acolchado,Correa:Hombro|Única'];
+document.querySelectorAll('ul').forEach((u,k)=>{const extra=X[k].split(';');u.dataset.p.split(';').forEach((s,j)=>{
+const [name,info,price]=s.split('~'),[type,specs,sizes]=extra[j].split('|'),v=+price.replace(',','.'),li=document.createElement('li'),o=sizes.split(',');
+li.innerHTML=`<em>${type}</em><h3>${name}</h3><p>${info}</p><dl>${specs.split(',').map(q=>{const [d,e]=q.split(':');return `<div><dt>${d}</dt><dd>${e}</dd></div>`}).join('')}</dl><label>Talla <select>${o.map(z=>`<option>${z}</option>`).join('')}</select></label><footer><span><b>${price} €</b><small>IVA incluido</small></span><button aria-label="Añadir ${name} a la cesta">Añadir</button></footer>`;
+const btn=li.querySelector('button');
+btn.onclick=()=>{cart.push({name,v,size:li.querySelector('select').value});draw();btn.textContent='Añadido ✓';setTimeout(()=>btn.textContent='Añadir',1200)};
+u.append(li)})});
+
+const I=[...document.querySelectorAll('.bg img')],S=[...document.querySelectorAll('section')],c=document.querySelector('canvas'),x=c.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let p=0,F=[];
+function size(){c.width=innerWidth;c.height=innerHeight;F=Array.from({length:innerWidth<700?90:180},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()}))}
+addEventListener('resize',size);size();
+function frame(){
+let g=0;S.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<innerHeight/2)g=i+Math.min(0,(r.bottom-innerHeight)/innerHeight)});
+g=Math.max(0,g);p+=(g-p)*(calm?1:.08);
+I.forEach((m,i)=>{const d=p-i;
+m.style.opacity=i===0?1:Math.max(0,Math.min(1,(d+.8)*1.6));
+if(!calm)m.style.transform=`translateZ(${Math.max(-1,Math.min(1,d))*110+130}px) rotateY(${Math.max(-1,Math.min(1,d))*-4}deg)`});
+x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';
+if(!calm)for(const f of F){f.y=(f.y+.5+f.z*2)%c.height;f.x=(f.x+Math.sin(f.y/60)*.4+c.width)%c.width;x.globalAlpha=.4+f.z*.5;x.beginPath();x.arc(f.x,f.y,1+f.z*2.5,0,7);x.fill()}
+requestAnimationFrame(frame)}
+frame();
+</script>
+</body>
+</html>
